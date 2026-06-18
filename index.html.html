@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific Technical Institute | PTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0a2a5e;
+      --blue-mid:  #1a5da6;
+      --blue-light:#3b8fd4;
+      --gold:      #f5c842;
+      --white:     #ffffff;
+      --off-white: #f4f7fc;
+      --text:      #1a1a2e;
+      --muted:     #5a6a80;
+      --radius:    12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      background: rgba(10,42,94,0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 48px; width: 48px; border-radius: 8px; object-fit: contain; background: white; padding: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .nav-logo-text { color: white; }
+    .nav-logo-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: .5px; }
+    .nav-logo-text span { font-size: .72rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82); text-decoration: none; font-size: .9rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 6px; transition: all .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: white; }
+    .nav-cta {
+      background: var(--gold); color: var(--blue-deep) !important; font-weight: 700 !important;
+      border-radius: 8px !important; padding: 9px 20px !important;
+    }
+    .nav-cta:hover { background: #ffd84d !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-light) 100%);
+      display: flex; align-items: center; padding: 70px 5% 0;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") repeat;
+    }
+    .hero-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; z-index: 1; position: relative; }
+    .hero-text { color: white; }
+    .hero-badge {
+      display: inline-block; background: rgba(245,200,66,0.15); border: 1px solid rgba(245,200,66,0.4);
+      color: var(--gold); font-size: .78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 40px; margin-bottom: 24px;
+    }
+    .hero-text h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.15; margin-bottom: 20px; }
+    .hero-text h1 em { color: var(--gold); font-style: normal; }
+    .hero-text p { font-size: 1.05rem; color: rgba(255,255,255,0.8); line-height: 1.7; max-width: 520px; margin-bottom: 36px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--blue-deep); font-weight: 700; font-size: .95rem;
+      padding: 14px 30px; border-radius: 8px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,200,66,0.35); }
+    .btn-outline {
+      background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); font-weight: 600;
+      padding: 13px 28px; border-radius: 8px; text-decoration: none; font-size: .95rem;
+      transition: all .2s; display: inline-block;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+    .hero-stats { display: flex; gap: 36px; margin-top: 48px; }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+    .stat span { font-size: .8rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1px; }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(16px); border-radius: 20px; padding: 40px;
+      text-align: center; color: white; width: 100%; max-width: 380px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    }
+    .hero-card img { width: 110px; height: 110px; object-fit: contain; margin-bottom: 20px; background: white; border-radius: 16px; padding: 10px; }
+    .hero-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 10px; }
+    .hero-card p { color: rgba(255,255,255,0.7); font-size: .9rem; line-height: 1.6; }
+    .hero-card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
+    .tag {
+      background: rgba(255,255,255,0.15); border-radius: 20px; padding: 5px 14px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .5px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-label { font-size: .75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); color: var(--blue-deep); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 50px; }
+    .about-img-wrap {
+      border-radius: 20px; overflow: hidden; position: relative;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      height: 420px; display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-wrap .big-icon { font-size: 9rem; opacity: .15; }
+    .about-badge-float {
+      position: absolute; bottom: 24px; right: 24px;
+      background: white; border-radius: 14px; padding: 16px 20px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    }
+    .about-badge-float strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--blue-mid); }
+    .about-badge-float span { font-size: .78rem; color: var(--muted); }
+    .about-content .lead { font-size: 1.1rem; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
+    .about-content p { font-size: .97rem; line-height: 1.75; color: var(--muted); margin-bottom: 16px; }
+    .pillars { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .pillar { display: flex; gap: 14px; align-items: flex-start; }
+    .pillar-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; color: white; }
+    .pillar-text strong { display: block; font-weight: 600; font-size: .95rem; color: var(--blue-deep); }
+    .pillar-text span { font-size: .88rem; color: var(--muted); }
+
+    /* ── COURSES ── */
+    #courses { background: white; }
+    .courses-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap; gap: 20px; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .course-card {
+      border: 1.5px solid #e6edf7; border-radius: var(--radius); padding: 30px;
+      transition: all .25s; position: relative; overflow: hidden;
+      background: white;
+    }
+    .course-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+    }
+    .course-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,93,166,0.12); border-color: var(--blue-light); }
+    .course-icon { width: 52px; height: 52px; border-radius: 12px; background: var(--off-white); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px; }
+    .course-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 10px; }
+    .course-card p { font-size: .88rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+    .course-meta { display: flex; gap: 14px; font-size: .78rem; color: var(--blue-mid); font-weight: 600; }
+    .course-meta span::before { margin-right: 4px; }
+    .course-link { display: inline-block; margin-top: 18px; color: var(--blue-mid); font-weight: 600; font-size: .88rem; text-decoration: none; }
+    .course-link:hover { color: var(--blue-deep); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid)); color: white; }
+    #testimonials .section-label { color: var(--gold); }
+    #testimonials .section-title { color: white; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+    .testi-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius); padding: 28px; backdrop-filter: blur(6px);
+    }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+    .testi-card p { font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; color: var(--gold); }
+    .testi-author-info strong { display: block; font-weight: 600; font-size: .9rem; }
+    .testi-author-info span { font-size: .78rem; color: rgba(255,255,255,0.6); }
+
+    /* ── IAB ── */
+    #board { background: var(--off-white); }
+    .board-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: center; margin-top: 50px; }
+    .board-visual {
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      border-radius: 20px; padding: 48px; color: white; text-align: center;
+    }
+    .board-visual .icon-big { font-size: 4rem; margin-bottom: 20px; }
+    .board-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 12px; }
+    .board-visual p { font-size: .92rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+    .board-content p { font-size: .97rem; line-height: 1.75; color: var(--muted); margin-bottom: 16px; }
+
+    /* ── CONTACT ── */
+    #contact { background: white; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--blue-mid); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item-text strong { display: block; font-weight: 600; color: var(--blue-deep); margin-bottom: 4px; }
+    .contact-item-text span, .contact-item-text a { font-size: .92rem; color: var(--muted); text-decoration: none; }
+    .contact-item-text a:hover { color: var(--blue-mid); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: var(--blue-deep); }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 1.5px solid #dde4ef; border-radius: 8px; padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--text);
+      outline: none; transition: border-color .2s; background: var(--off-white);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-mid); background: white; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      background: var(--blue-mid); color: white; font-weight: 700; font-size: 1rem;
+      padding: 15px; border: none; border-radius: 8px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all .2s;
+    }
+    .btn-submit:hover { background: var(--blue-deep); transform: translateY(-1px); }
+    #form-msg { display: none; padding: 14px; border-radius: 8px; font-size: .9rem; font-weight: 600; text-align: center; }
+    #form-msg.success { background: #e6f9f0; color: #1a7a4a; display: block; }
+    #form-msg.error { background: #fde8e8; color: #c0392b; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-deep); color: rgba(255,255,255,0.7);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand img { height: 52px; background: white; border-radius: 10px; padding: 4px; margin-bottom: 16px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.65; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;
+      font-size: .9rem; transition: background .2s;
+    }
+    .footer-socials a:hover { background: var(--blue-light); }
+    .footer-col h4 { font-weight: 700; font-size: .9rem; color: white; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { text-decoration: none; color: rgba(255,255,255,0.65); font-size: .88rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .83rem; }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid, .board-inner, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .course-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--blue-deep); padding: 20px; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATE ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIQEhUSEhIVEhUWFRYYFRgXFxcYGBYWFRUXFxYVFhcaHSggGB0lGxUVITEiJSkrLjAuFx8zODMtNygtLisBCgoKDg0OGxAQGy0lHyUtLS0tKy0tLTUtLy0tLTAtLS0rLS0tLS0tLy4tLS0tLS0tLS0tLSstLS0tKy0tLS0tN//AABEIAN8A4gMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABgcEBQgDAQL/xABREAABAwICBQcIAwwHBwUAAAABAAIDBBEFIQYHEjFREyJBYXGBkTJCUmKSobHBM3LRFCMkNFRzgqKys8LSF1NjdIOj8AgVNUNEk9MWJWS0w//EABoBAQADAQEBAAAAAAAAAAAAAAACAwQBBQb/xAAxEQACAgECBAUCBQQDAAAAAAAAAQIDEQQhEjEyQRMiUWFxFJEFQoGhsTNSwdFi8PH/2gAMAwEAAhEDEQA/ALxREQBERAEREAREQBEXwlAfUWnxPSekp8pJm39FvOd4N3d6imJ6yxmKeEn1pDb9Vv2q6FFk+SK5WwjzZYa12I45TU/0szGHhe7vZGaqLEtLKyouHTFrT5rOYPdme8rRk9K1w0D/ADP7FEtV/ai0MQ1lQNNoYnydZIYLdW8/BbTCNN6SosC/kXHzZMh3O3Km0V70NTWEVLUzydEtcCLg3HUvqofCsdqaU/eZXNHo72n9E5KaYRrKGQqYrevH82H5FY7NFZHp3NENTF89ixEWvwzG6epF4ZWv6r2cO1pzC2CyNNPDL00+QREXDoREQBERAEREAREQBERAERec0zWDae4NA3kkAeJQHoijGJ6d0UNwHmZ3CMXHtGw96imJayJ33EMbYhxdz3fIDwK0Q0ts+33KpXQj3LQc4DMmw61osT0xo4Lgyh7h5sfPPiMh4qosQxeoqPppnv6ieb7IyWCtcNAvzP7GeWqf5UT/ABLWW83EEIb60hufZGQ8SopiWkVVUfSTPI9EHZb7LbArVotcKK4ckZ5WylzYREVxAIiIAiIgCIiA/THlpBBII3EGxHYVJcI06q4LBzhO3hJv7njPxuowihOuM1iSySjJx5Mt3CNP6WawkvA71s29zx87KVQzNeA5rg4HcQQQe8LnhZmHYpNTm8Mro+w5HtbuKxWaCL6GaIaprqRfyKs8I1kvbZtTEHj0mZO72nI+IU1wnSSlqvopW7Xou5rvA7+5YbNPZDmjVC2EuTNuiIqSwIiIAiIgCIiAxcRp3yMLY5XQu6HNDSR3OCrHSPRHELl7nuqxxDiXD9A/K6thFdVfKp7FdlanzOd5Iy0lrgWkbwQQR2gr8q/MTwiCpFpomv6yMx2OGYVK6S0bIKqaKO4Yx1m3NzawO/vXqafUq3bGGYbaXDc1qLZVeA1MTGyOidsOaHBzec2zhcXI3d61q0qSfIqaa5hERdOBERAEREAREQBERAEREAREQBAizsNweoqTaGJ7+sCze9xyXG0llnUm+RssI0xq6awEnKNHmyc4dx3jxU1wnWLTyWE7XQO4+UzxGY8Fp8L1ayOsaiUMHos5zvaOQ96l+F6IUdPYtiD3Dzn88918h3BebqJ6Z9t/Y11RuXx7m5pqhkrQ9jg9p3EG4PevVfAF9XnGwIiIAiIgCIiAFUbpkfw2o/OH3AK8iqK0sN6yo/Ov+K36DrfwZdV0oufA22poR/ZR/sBa/F9EqSpuXRBjj5zOa7tNsj3hbTChaCIf2bP2QoPrSq5In07o3uYbSZtJB3s4LPUpSsxF4LbGlDLWTAxbVxMy5p5BKPRdzXeO4+5Q+vw+WA7Msboz6wtfsO49ykuGawauKwk2Z2+sNl3tD5gqVUenNFUjYnbyd94kaHM8Rf3gLfx6ivqXEvYy8NU+l4KnRWrW6D0VU3bp38nfcYyHs9m/wIURxbQarguWtEzeMeZ72HPwuroaque2cP3K5UziRhF+pGFps4EEbwRYjuX5WgqCIiAIiyKOilmOzFG6Q8GgnxtuRvHMGOimWF6uqmSxmc2EcPKd4DL3qSw6L4bQjanc1x4yuHuYMj4FZp6utbLd+xdGiT3exWdBhk1QbQxPkPqjIdp3BS3C9W877GeRsQ4N57vsHvW7rdYVJCNmCN0lt1gI2e/P3LBwHTeoq6yKItZHG5zrgAkkBjiLuPWBuAVM7dRJNpYROMKk8N5JFhehVHBY8nyrh50nO/V8keCkLGACwAAHQF+kXmSnKW8mbYxUeSCIiiSCIiAIiIAiIgCL5dNocUGQVRGkpvV1H56T9oq97qhdIDepn/PSftFb/wAP6pfBk1XJF6UItGweo39kKE60cOmm5F0Ub5AwP2tkXtfZtcDPoKnNMOY36o+C9Flrsdc+JGicOOODnZzSDYixG8HIr4r7xHB6eoFpYmP6yMx2O3hRDFtWsbrmnkLD6L+c3udvHvXpV66D6tjHLTSXLcrqjrJIXbUUjozxaSPHipZhWsSpjsJmtmbx8l/iMj4LQ4xo7U0v0sR2fTbzmeI3d9lqlocK7VlpMpUpwfoWszHsMxEBszWtd/ajZI+rIPtWBimrdjhtU01r5hr8wex4z9xVcLZYTj1TSn7zK5o9E5sP6Jy8FR9NOH9KX6Mt8WMutHtX6L1kLtl0D3XNgWDbB72/NbbC9X1XLYybMDfWN3eyPmQt5hesphafuiIteBkY8w48LE833rT4xrDqJbthaIG8fKf4nIdwXOPUy8uEvccNK3zn2JHBodh9G3bqXh/XK4Nb3NG/szXjW6f0sA2KWLbtusOTZ8LnwVa1NS+V21I9z3HpcST4leS6tLxb2Sb/AIOePjoWCSYnpvWT3Ak5JvCMW/W3qOyPLjdxLid5JufEr7FE55DWtLnHcACSe4KUYToBVzWLwIG+vm72R87K7NVK7Ih57H6kUW/0D/H4PrO/dvU7w3V5SR5ybUx9Y7LfZb8yVJqPD4YRaKJkY9VoHwWS7WwcXGKL69NJNNmUiIvMNoREQBERAEREAWHjEmzBK7daN58GlZiw8YpXTQyRtIBewtBO4XyUo44lkhZnhePQpp07zve49rivyJDxPiVNYtXrvOqAOxhPxK926vWdM7u5g+1e29ZQu/7Hzi0Gpfb90ajQKrIqg1z3WcxwAJNi7I/AFeldq7nklfIJogHSOdbnXs5xNt3WpPgWiUdJLyokc87JFiB02zy/1moW7GsV5W337Z5S30OWztcdjgsrsdljlU0tlzPT09TqqUbV3ZKtJdKH0crI2Na8bALwbgjPKxG7IL94dpzTyWEgdCevNvtD5heGmWjk1VI2SIMNmbJBNiTcnhbpUMrcDqYfLheBxA2h4tuu006eytZfm+Si/Uaqq1tLy/GxcEE7XgOY4OB3EG49y9FS2HYnNTu2onlnEdB7RuKneA6axy2ZOBE/od5h/l71Rdopw3jujTp/xKuzaWz/AGJa5oORFwonj2gdPUXdEOQfxaOYT1s+yylgK+rLCyUHmLwb5RjJblE45o/PRutKzmnyXjNju/oPUVq10LUU7ZGlj2hzSLEEXB7lWml+gphBmpQXM3uj3uYOLfSHVv7V6dGsUvLPZmK3TuO8SCoi3WjWjc1c+zObGDz5DuHUPSPUtkpKKyzOk28I1MEDpHBjGl7juAFye4Kc4Dq5e+z6p2wP6tti79J24d11N8B0fgo27MTecfKec3O7T0DqC2y8y7Wye0NjbXpkt5GBheDwUzdmGJrOJA5x7XHMrPRanGtIIKUc913dDG5uP2DtWNKU5bbsvlKFccvZG2WFX4tBB9LK1nUTn3AZqusX0yqJ7hh5FnBvlHtd9lloY43yHmhz3HgC4lbq/wAPfOx4PLt/FVnFSyWDWafQNyjY+TryaPfn7lqZ9P5z5EUbe27j8lqKfRasfuhcPrEN+Jus6PQWrO/k29rj8gr1VpYc2vuZnfrbOSa+Eeb9Nqw7nMHYwfNfBppWem32GrK/9A1PpxeLv5V5SaDVY3cm7scfmFNPSexBx13/ACNpo1pbUTzsikDCHXuQCDk0njboU6Vd6NaO1MFXG+SKzRtXcC0gXaR0FWIF52sVamvDxjHY9XQO11vxc5z3CIiym4KMaW6XCgcxgj5Vzml1trZAF7C+R35+Ck6pDTPEPuislcDdrTsN7GZZdpue9adLSrJ78kUX2OEdjfTazKg+TDE3tLnfYsV2sWsO4Qj9A/zKILKgw2aTyIZH/VY4/AL0/p6V2Rj8Wx9yx9BtK6isndHKI7CMuGy0g3DmjieJWobrDqjKGbEVi/Z3Ovbat6S9tXOEVEFQ98sL42mFwBcLZ7TTb3FQqizqGdczfe8KiNVTnLCWEkWOyaity2cf0xiophDJG912h203ZO8kbiRwXth+mNFNkJgw8JAWe85e9RXWLglTPUiSKF8jeSaLtF8w51xbf0hQeqoZYvpIns+s1w+IVdelqsgnncnO6cZPbYuvEcApakXcxtzuezI9txv71DMZ0Iliu6E8s3hueO7c7u8FDsLxqopjeGVzBwvdp7WnJTrAtY7XWZVM2f7Rmbf0m7x3XU1DUUbxeV6FFlenv6lh+pr9HNKJKQ8nJd8QNiD5TPq3+CsqjqmTMD43BzTuIWkxbBKbEGCSNzdojmyMsb9Trb/iojh9ZPhU+xI0lhPOHQ4emw8f9FVzhDULMNpd16kK52aRqNm8Oz9C0F8K8qOqZKxsjHBzXC4IXsvPaweqmmsog2PaAtmqWyRERxvJMwHQd92D1t3VvUxoaNkLGxxtDWtFgB/rM9ayEVk7ZSSTfIjGuMW2gvhNkJVe6V6SuqHfc1NctJ2SW75D6LfV+PYpU0ytlhfcq1GojTHL59l6mXpNpna8VMbnc6ToHUzj2qOYVgFTWHbAOyTnI+9j1jpd3KT6O6GNjAkqbOdvDPNb9b0j7l6Y3p5TU92Qjl3jLm5MH6XT3XW2Nqh5NOsvuzz/AKedz8TUPC7I98L0Ip4rGS8zuvJvsj5rcTVlLSiznxQjhdrfdvVTYtplWVFxynJN9GPm+J3nxWgc4k3JufErv0tlm9sjRGdVW1cS4KnT2hZukdJ9Vh+JsFrpdZlOPJhlPbsD5lVxFQTP8mKR3Yxx+AXqcHqfyeb/ALb/ALFNaOlc3+4eosZPDrOj/Jn+2PsXpHrNh86CQdhafiQq3mpJGeVG9va1w+IXipfR0vt+5z6iz1LdptYVE7yjJH9Zn8t1LGOuARuO5c7K7NCMQ5ejicTctGw7tZl8LHvWTVaaNaUomii5zeGb5ERYTSedS1xY4NOy4tIaTnYkZGyieHavaWPOUvnd07R2W37G/MlbLTPSZmGU/LvjdJd4YGtIF3OBIuTuGRVQ4vrcr5riER0zfVG2/wBp2X6qvqVmPI8Irmot7l3UeE08P0cMbOsNAPjvX7qMTgj8uaNn1ntHxK5gxDSCrqDeapmk6i92z7INvcvujWAyV9Qyni2Q59yXO3Na0Xc49JVj0/eUgpeiOhtLcfNPSieAsk23Na0+U0tcDmC057lTtPOWPbILEtcHC+64N/kpxpbTspcMpqMTMlfC5jHbJAPMY8E7NyW5qBLbooJVv3Zj1Em5l6aM4m6ppo5pA1rn3yGQycQLXPUto5oORzVYVmAHEsLpYIKiNksRdLsk5uyeNnI3b5Qzsquw/SmvpTaOqmZY22S8vaLdGy+4WB0cUnw+prjPyrJ0PiWidHUX2oWtPpM5h/V396hmM6uJGXdTScoPQfk7uduPuUewTXHUx2FVCydvpM+9v8M2n3KydHNOqGus2OUMkP8Ay5OY/uvk7uJUlO+r4OSrhMrKgxGqw6UgbUbvOjeDsu7W9PaFYtBilLjEJieNiUC+yfKafSYekf6K3+L4PDVM2JmB46Duc3ra7eFWGkWic+Hu5eFznxtNw9vlx/WA+IyVyshe/wC2fZlEq5QWHvH0N3gtZJhlQaef6J5yd0C+QeOriFYTTdQDD8RjxinMMlmVUYu09DrecOo9I71tdCMWc5rqaXKWLLPeWg2t2jd2WVeog5LiaxJc/wDZXp5eFLw8+V9L/wAErRFptKcYFJCXDy3c2MdfHsG9ZIxcmoo3WTUIuUuSNHppjbnO+46e7nuID9nfn5g+a9cPo6fCYeWqHAykWyzN/QjHxKwMNDMNgNZU86eS/JtPlZ59xO8noCjVNQ1mMTGQ+SDYuN9iMeiwdJ6h3r0VBcPAniC5v1Z50E5T8WazJ8l6L/Z56R6WT1p2BeOInKNu93DaI8o9W5ZGDaB1U9nPAgYel/ldzPtsrD0f0Wp6MXa3bk6ZHZu7vRHYvzpFphR0A+/zAP6I286Q/ojd2mwVb1WPJSjUqM+axmDhur6kisZA6Y+sbN9lvzupFSYZBFlHFGz6rWj5Kocc1yzOu2kgbGOh8vOd27AsB4lQnE9McQqfpauW3BruTb4Msq3XbPqZauCPJHTM9VGzy3tZ9ZwHxWE7SCjGRqoB/is+1cryEuN3EuPE5nxK+WXfpV6neM6uhxemf5M8LuyRh+a+VOEU0w58MT+staT471yiWjgsujxKeE3imli+o9zfgU+ma5McSfNHQeIavaST6PbhPquuPB11l6H6PyUHKRukbJG4hzCAQQbWNx2BvT0Km8J1oYlBbalbUN4StBPtNsfG6tHQHWC3FHuhMDopGs2zZwcwgODTY5EG7hlbvXLPGUWpPKIxjDOUtyboiLIXFc69D+AR9dQz9iRUSrx18O/AoRxqR+6kVHLfp+gqnzCnepYf+5t/My/wqCKzdSWEP5d9c4tbDGx0RJNrvdsHLqAtc9YU7X5GcXMxtJfxuo/PSftFa1Z2PPDqmcg3BmkII6ecVgr0IdK+Dzpc2S/VePwxx4Qv+LVUU5u5x9Y/Eq3NWT2iqftODbxOAuQLkuZYDiVV+P4VJR1ElPLYvjdYkbiCA4OHUQQsdn9V/CNlPQa9ERCwnWiOs6qorMmJqoRlZx++NHqPO/sd4hXZo/pBTYhFykDw8bnNOTmk+a9p3fArllZ2DYvPRyiankMbxw3OHouHnDqVFlClutmSUsF0aWaJupn/AHZRXbsHacxvm8XMHDi1eM+JiTksShFntcGVDB0Otv7HC48FvtA9OIsTj2SBHO0ffI77x6bOLfeFV2mWk7IKqojoCBG8bEtwC0vB5xjHQARkeN7ZLtNjb4Zrdfx6P/Bnvo4l5f8Ax9mXzS1DZGNkabtc0OB6iLqCT1bKqpkqZT+DUoy4OIOQHEuOfcFUcOmmIMj5JtU9rLEbIDNx3i+zfpWVhGlbjyVPVO/BuVDpCwAPzyubeUAPmldSry/+47/qLoys4U+S3fu+36Fi4bhc2MzmpnuynBs0DpAPkM+buPunVdXUuHQbUjmQRMFgP4WgZuJ4DNanSjS2lwqnYRZxc0chEwjnC2R9Vm7nfEqgtI9IajEJeVqH7R81oyYwcGN6O3eVXiVz9Irki+MVD5JjpfrWqKm8dJeni3bf/NeO3cwdmfWq7e4kkkkkm5JNyTxJO9flFojBRWEcbyERFIBERAEREAVkaifx6X+7O/eRqt1ZGon8el/uzv3karu6GdXMvREReaXFYa+j+CU4/wDkfCJ/2qkldevhpdBStaC4mZ1gASTaM7gO1V1hegOJVNiylewHzpLRjwdn7lvoklDcqlzIyrC1faa0tJSy0dZE98b3l4LBe+0GgtcLgjyQbjitjhuped1jUVUcfERtLz7R2R7lJ6DVBh8f0hmnPrP2R4MA+K5ZbW1gKLNAdLdH/wAlm9k/+RfG6W4C7yaOdx6mk/8A6KwqLQnDofIo4bjpc0PPi+5W6gpWMyYxrPqtA+Cqd3o39x4a9F9isqPGsN2g+LCq0uaQ5pEL94NwfLtvUH0mwnEcQqpakUFQwSOFmmN2TWtDWgm2+wC6LRRV7Tz/ACyXAuxzCdC8RH/RT+wVjTaNVrPKo6gf4T/sXU6Kf1T9BwHI00TmZPa5h4OBafevwuuJoGPFnta4cHAEe9RvFdX2G1N9qlYwnzovvZ/VsD3hSWqXdHOA5yo6uSF7ZInuje3yXNNiOgrwVo6T6oJImuko5eVa0EmOSwfYZnZcMnHqICq5aITjLdEWmgiIpHD1qKl8hBe4vIa1oJN7NaLNaOAAXldWtopqhMjWy1shYHAOEUflWOdnvO49QHerKwfRGhpLcjTRtI84jaf7brlUS1EY7LckotnN1FgtVN9FTTSdbY3keNrLaw6A4m7dRSj62w34uC6XAX1UvVP0JcBzf/Rtiv5Kfbi/mXlLq+xRv/RyHsdGfg5dKon1MvQcCOXKjRSvj8ujqB/huPwBWqngfHk9jmfWaW/ELrhfiSJrhZwDhwIB+K6tU+6HAcjAouoK/Q/D5/pKOEk9IYGnxbYqM4jqhw+T6MzQH1X7Q8Hgn3qxamPcjwMoVWRqJ/Hpf7s795GvfFNTNS25p6iOXgHgxnxG0D7lsdU+i9ZQ10pqYHRtMDgHXDmE8pGbBwO+wK7ZZGUHhhJ5LcREWAtPhaDnbduX1EQBERAEREAREQBERAEREAVX6Y6pmVEjpqORsLnEl0bgeTLjvLSM2X4WI7FaCKUZuLyjjWTn/wDokxO9rQW48qbfs3Uw0O1TNp5GzVkjZnNILY2A8mHDcXE5vtwsB2q0EVkr5tYOcKCIipJBERAEREAREQBERAEREAREQBERAEREAREQBRPWRpY/CqZs0cQle+QRt2iQ1t2udtOtn5trcSpYvGspI5mGOVjZGO3te0Oae0HJdXPc4yjW6667pgpj3SD+NeNTrmxF1tiOmj48x7r+L8lE9NqGOnr6qGIbLGSkNb6IIDrDqF7BYWBwNkqqeN4u19RCxw4tfK1rh3glalCOM4KeKXLJM264sTvmKY9XJOz/AMxTbQzW5FVSNgq4xTyOIDHtN4nOO4G+bCTuvcdaiGuLQ6CgdDNTN5OOUua5lyQ17QHAsBzAIvcbhYW3qtyFFQjJZQ4pJnRmsvT0YWxscTWyVMgu0OvssZe228DM55AdNjwVc02ubEWk7bKaTq2Htt4PUJx7EZqiRstQSXmKIAu85jGBrXDt2XHtJW4oNC5pMOnxF5MbIw0xNIzlG0A93U0A5HpI4byhFLcOTb2JN/TZW/k9N/mfzr8Ta6a8ghsFM09BtIbd22q0Ul0L0TfiZqGxv2Xww7bBby3k2awnoBsc+JCk4QW+BxSJjoxrjqOXa2ubFyLiGl8bSwx3883cQW8erPqUl1ga0Dh85poIBK8Na5z3uIYNsXAAbm7K3SN6oSVuyS1w2SCQ4HIgg2II6CDkrd1h4A12DUlZKwtqo4qZkjtzi1zQ0tkHTZxFukd5UZQimjqk2maR+uLEyTYUwF8hyTjbqvtrYYHrnqxI1tVDFJG5wBMYcx7QSBcXcQ63DLtVWqx9R2DRVFXLJLGJBBG1zNoXDZHuNnW3XAabcF2UYpZwcUpNl/IiLKXhERAEREAREQBERAEREAREQBERAEKIUBy/rJ/4pWfnv4GrRYfVGGWKUDaMckcgB3ExvDgD22W81juBxSst/XH3NaD7wtJhkTXzRMfcMdLG19sjsueA6xO42JW1dJnfMkGnemsuLPjL42wsiDthgcXZuttOc4gXOQG4W71oMMw+WplZBCwvkebNaPeTwA3k9CvUamcO9Op/7jf5FLdHdFqPDwRTQtjJttOzc91vSe65I6lV4sUsInwNvc8sI0Vp4qaCCSGKYwxtYHPY1xuM3EFwNruubLW62JAzCancAWsaOjfIwABTBQPXZKBhUoJzdJAG9ZErXH3Nd4KmO8kTfI52Vq/7P34zVfmY/wBtyqpWlqAkAqqlpIuYGkDpIa/Mjs2m+K02dLKYcy5ZcHpnScq6nhdJcHbMbC+43HaIuovrl/4RUfWg/wDsRqbKB67JdnCpB6UkLf8AMDv4Vmh1IulyZzsrc/2evpK36tP8ZlUatb/Z9ltUVbPSiid7D3D+NabOllMOou9ERZDQEREAREQBERAEREAREQBERAEREAWg06rKqChmko27c7Q3ZAbtEDaAe5rfOIbtEDPduO5b9F1A4+rKlz5HvlcTI5xc8uycXON3Ejje682vzFjn0W336rLr2WiiebujY48S1pPiQkVDE03bExp4hrQfEBXeN7FXh+5G9WVdWT0LX1zXCTacGlzdl74xbZe9vQb7Q3C4APTdSxEVLeWWILnLWtUYgauVlUZOQEhMAzEOxnsFtuaXbO++e9dGr8vYCLEAg7wcwuwlwvJyUcnHXKDiPFZmEVM7JWupXSCYHmclcvuegBuZvwXWH+7IP6mP2G/YvWCljZ5DGsvv2WgX8Fb43sQ8P3MTR587qWA1ItOYmGUZC0myNrIZDO6pzXpidX90CneHMpA1j2Zc2R9jtFz+ki5GzfLfbNXovxJE1ws4BwO8EXHgVVGWHknJZWDjvlBxHit/oVLWtqo3UAkMm00HYBLS0uFxJ0bGWd+C6d/3ZB/Ux+w37FkRRNaLNaGjgAAPAK13bciHh+5+0RFQWhERAEREAREQBERAf//Z" alt="PTI Logo" />
+    <div class="nav-logo-text">
+      <strong>Pacific Technical Institute Pte Ltd</strong>
+      <span>Empowering Through Education</span>
+    </div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" onclick="closeNav()">About</a>
+    <a href="#courses" onclick="closeNav()">Courses</a>
+    <a href="#testimonials" onclick="closeNav()">Stories</a>
+    <a href="#board" onclick="closeNav()">Advisory Board</a>
+    <a href="#contact" class="nav-cta" onclick="closeNav()">Enrol Now</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🎓 Technical &amp; Vocational Education</div>
+      <h1>Empowering <em>Futures</em> Through Practical Skills</h1>
+      <p>Pacific Technical Institute (PTI) delivers industry-aligned training that equips graduates with the knowledge, skills, and confidence to excel in today's workforce — locally and internationally.</p>
+      <div class="hero-btns">
+        <a href="#courses" class="btn-primary">Explore Courses</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Graduates</span></div>
+        <div class="stat"><strong>10+</strong><span>Programmes</span></div>
+        <div class="stat"><strong>100%</strong><span>Practical Focus</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img src="data:image/jpeg;base64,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" alt="PTI" />
+        <h3>Pacific Technical Institute</h3>
+        <p>A premier institution committed to excellence in technical and vocational education for Fiji and the Pacific region.</p>
+        <div class="hero-card-tags">
+          <span class="tag">Aged Care</span>
+          <span class="tag">IT</span>
+          <span class="tag">Nursing</span>
+          <span class="tag">Community Services</span>
+          <span class="tag">Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-up">
+      <div class="about-img-wrap">
+        <div class="big-icon">🎓</div>
+        <div class="about-badge-float">
+          <strong>PTI</strong>
+          <span>Est. in Fiji & Pacific</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">A Legacy of Technical Excellence</h2>
+        <p class="lead">Pacific Technical Institute (PTI) is a leading private technical and vocational institution committed to empowering individuals through innovative education and practical skills that meet the demands of an ever-evolving workforce.</p>
+        <p>As the Director of PTI states: <em>"Our mission is to equip the next generation with the training, skills, and knowledge necessary to become valuable contributors to society."</em> We serve students from Fiji and across the Pacific region with hands-on, industry-relevant programmes.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🏆</div>
+            <div class="pillar-text"><strong>Mission</strong><span>Maintain high level of excellence and standards in all programs to ensure that students receive statewide, national and international recognition. Respect and commit to the principles of pluralistic multiracial, openness and democratic society through our policies and programs.</span></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔭</div>
+            <div class="pillar-text"><strong>Vision</strong><span>To strengthen support for a dynamic faculty dedicated to teaching, mentoring, research, social care, and perfomance, while ensuring absolute inclusivity for all students and staff.</span></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">💎</div>
+            <div class="pillar-text"><strong>Goals</strong><span>To provide an education program that is unique, stands out in terms of quality and content, and is highly relevant to job market. To create and inspiring and dynamic teaching and learning environment that serves as afoundation for success in both education and life skills; and To maintain exemplery standards in the field of academia and its management.
+</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="courses-header fade-up">
+      <div>
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Our Programmes</h2>
+      </div>
+      <a href="#contact" class="btn-primary">Enquire Now</a>
+    </div>
+    <div class="course-grid">
+      <div class="course-card fade-up">
+        <div class="course-icon">🏥</div>
+        <h3>Care Giving and Nursing Support</h3>
+        <p>A national recognized qualification preparing you for real employment in the HEalth and Aged-Care sector.Gain the skills and knowledge to provide compassionate, professional care for the elderly. Includes hands-on clinical practice at leading healthcare facilities.</p>
+        <div class="course-meta"><span>📋 Certificate- Level IV</span><span>⏱ 9 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">💻</div>
+        <h3>Business Adminstration</h3>
+        <p>Develop fundamental and advanced skills in computer hardware, networking, software systems, and IT support to thrive in our digital world.</p>
+        <div class="course-meta"><span>📋 Certificate- Level III</span><span>⏱ 4 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">💊</div>
+        <h3>Information Technology</h3>
+        <p>Prepare for a rewarding career in healthcare with clinical placements at the Colonial War Memorial Hospital and other accredited health facilities.</p>
+        <div class="course-meta"><span>📋 Certificate- Level II</span><span>⏱ 5 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">🤝</div>
+        <h3>Counselling</h3>
+        <p>Build expertise in social support, community development, and client services to make a meaningful impact in your community and beyond.</p>
+        <div class="course-meta"><span>📋 Certificate- Level IV</span><span>⏱ 8 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">📊</div>
+        <h3>Leadership & Management</h3>
+        <p>Develop leadership, management, and business acumen for roles in administration, operations management, and organisational leadership.</p>
+        <div class="course-meta"><span>📋 Certificate- Level IV</span><span>⏱ 12 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">🔧</div>
+        <h3>Human Resource</h3>
+        <p>Understand health and safety regulations, risk management, and safe work practices to protect yourself and colleagues in any industry.</p>
+        <div class="course-meta"><span>📋 Certificate</span><span>⏱ 1 Month</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+      <div class="course-card fade-up">
+        <div class="course-icon">📊</div>
+        <h3>Hospitality Management</h3>
+        <p>Develop leadership, management, and business acumen for roles in administration, operations management, and organisational leadership.</p>
+        <div class="course-meta"><span>📋 Diploma</span><span>⏱ 12 Months</span></div>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="fade-up" style="text-align:center">
+      <p class="section-label">Student Stories</p>
+      <h2 class="section-title">Voices From Our Community</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I completed my Aged Care Certificate Level 4 at PTI. Our lecturer, Madam Akata, was a remarkable leader who guided us with dedication throughout both theoretical and practical aspects of our studies."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">HK</div>
+          <div class="testi-author-info"><strong>Harish Kevin Kumar</strong><span>Aged Care Graduate</span></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The practical training at the Colonial War Memorial Hospital was particularly transformative. PTI prepared us brilliantly for real-world scenarios. This journey will undoubtedly serve us in caring for our future clients."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SA</div>
+          <div class="testi-author-info"><strong>PTI Graduate</strong><span>Healthcare Programme</span></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Studying IT at PTI equipped me with skills and knowledge needed to thrive in our digital world. The hands-on approach and industry-focused curriculum set me apart in my career."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JT</div>
+          <div class="testi-author-info"><strong>IT Graduate</strong><span>Information Technology</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORY BOARD -->
+<section id="board">
+  <div class="container">
+    <div class="board-inner fade-up">
+      <div class="board-visual">
+        <div class="icon-big">🏛️</div>
+        <h3>Industry Advisory Board</h3>
+        <p>Our IAB plays a pivotal role in enhancing the quality and relevance of technical and vocational education (TVET) by integrating industry insights, ensuring PTI graduates are workforce-ready.</p>
+      </div>
+      <div class="board-content">
+
+        <p class="section-label">Leadership</p>
+        <h2 class="section-title">Guided by Industry Experts</h2>
+        <p>It is a great honor and privilege to lead the Pacific Technical Institute (PTI) Industry Advisory Board. The IAB brings together diverse expertise and insights that strengthen our educational programmes and ensure they remain relevant to today's workforce demands.</p>
+        <p>We acknowledge our predecessors for their dedication, hard work, and visionary leadership, which have propelled PTI's growth from its inception to where it stands today. As we move forward, we embrace the challenges within the education sector with commitment to excellence.</p>
+        <p>To our stakeholders, we assure our unwavering dedication to meeting the evolving needs of the workforce and employers across various sectors — domestically and internationally.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:24px; display:inline-block">Partner With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Enrol or Enquire Today</h2>
+      <p class="section-sub">Ready to take the next step? Reach out to our team and we'll guide you through your enrolment journey.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Suva, Fiji Islands, South Pacific</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📘</div>
+          <div class="contact-item-text">
+            <strong>Facebook</strong>
+            <a href="https://www.facebook.com/p/Pacific-Technical-Institute-Pte-Ltd-100095516590434/" target="_blank">Pacific Technical Institute Pte Ltd</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <strong>Website</strong>
+            <a href="https://www.pacifictechnicalinstitute.com" target="_blank">www.pacifictechnicalinstitute.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">⏰</div>
+          <div class="contact-item-text">
+            <strong>Office Hours</strong>
+            <span>Monday – Friday: 8:00 AM – 5:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+679 xxx xxxx" />
+          </div>
+          <div class="form-group">
+            <label for="course">Course of Interest</label>
+            <select id="course" name="course">
+              <option value="">-- Select a Programme --</option>
+              <option>Adult & Social Care Level IV</option>
+              <option>Business Adminstration</option>
+              <option>Information Technology</option>
+              <option>Counselling Level IV</option>
+              <option>Leadership & Management</option>
+              <option>Human Resource</option>
+	      <option>Hospitality Management</option>
+              <option>Health Service Assistance III</option>
+	      <option>Individual Support(Disability) III</option>
+              <option>Other / General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about yourself or ask any questions..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Enquiry</button>
+          <div id="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p><strong style="color:white; font-family:'Playfair Display',serif; font-size:1.2rem;">Pacific Technical Institute</strong></p>
+        <p style="margin-top:10px;">Empowering individuals through innovative education and practical skills that meet the demands of an ever-evolving workforce — in Fiji and across the Pacific.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/p/Pacific-Technical-Institute-Pte-Ltd-100095516590434/" target="_blank" title="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="#courses">Care Giving and Nursing Support</a></li>
+          <li><a href="#courses">Information Technology</a></li>
+          <li><a href="#courses">Business Adminstration</a></li>
+          <li><a href="#courses">Leadership & Management</a></li>
+          <li><a href="#courses">Counselling</a></li>
+          <li><a href="#courses">Human Resource</a></li>
+	  <li><a href="#courses">Hospitality Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institute</h4>
+        <ul>
+          <li><a href="#about">About PTI</a></li>
+          <li><a href="#board">Advisory Board</a></li>
+          <li><a href="#testimonials">Student Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Suva, Fiji Islands</a></li>
+          <li><a href="https://www.pacifictechnicalinstitute.com" target="_blank">Visit Website</a></li>
+          <li><a href="https://www.facebook.com/p/Pacific-Technical-Institute-Pte-Ltd-100095516590434/" target="_blank">Facebook Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Pacific Technical Institute (PTI). All rights reserved.</span>
+      <span>Designed for PTI &mdash; <a href="#hero">Back to Top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav toggle
+  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+  function closeNav() { document.getElementById('navLinks').classList.remove('open'); }
+
+  // Scroll animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // Contact form (sends to backend API)
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+    const msg = document.getElementById('form-msg');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:    this.name.value,
+          email:   this.email.value,
+          phone:   this.phone.value,
+          course:  this.course.value,
+          message: this.message.value
+        })
+      });
+      if (res.ok) {
+        msg.className = 'success'; msg.textContent = '✅ Thank you! We will be in touch soon.';
+        this.reset();
+      } else { throw new Error(); }
+    } catch {
+      msg.className = 'error'; msg.textContent = '❌ Something went wrong. Please try again.';
+    }
+    btn.textContent = 'Send Enquiry'; btn.disabled = false;
+  });
+</script>
+</body>
+</html>
